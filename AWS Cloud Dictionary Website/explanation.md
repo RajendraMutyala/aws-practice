@@ -299,6 +299,7 @@ GET /get-definition?term=AWS KMS
 ### 🌍 CORS
 
 Enable CORS on the API Gateway resource so the Amplify-hosted frontend can call the API. The Lambda response also includes CORS headers. For production, replace the wildcard `*` origin with your actual Amplify domain.
+<img width="1440" height="900" alt="Screenshot 2026-08-31 at 1 54 03 PM" src="https://github.com/user-attachments/assets/0c7d4b3c-0ccd-46ca-ad36-f6bad0cb68f4" />
 
 ---
 
