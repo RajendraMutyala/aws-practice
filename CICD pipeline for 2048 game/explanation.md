@@ -194,6 +194,7 @@ The `name` must match the container name in the ECS task definition exactly. A m
 ### 1. Create the ECR Repository
 
 Create a private repository named `2048-game-repo` in `us-east-1`, the same region used by the buildspec.
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 10 57 45 AM" src="https://github.com/user-attachments/assets/146cd6df-1f01-47ce-8bc2-fe1fd0d5c747" />
 
 ### 2. Create the ECS Cluster and Service
 
@@ -204,6 +205,7 @@ Create a private repository named `2048-game-repo` in `us-east-1`, the same regi
 - CPU and memory: 0.25 vCPU and 0.5 GB is enough for a static site
 
 Attach a load balancer so players can reach the game.
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 11 13 57 AM" src="https://github.com/user-attachments/assets/f34c36a2-e77b-4aa7-a12a-fc9e9c2132e8" />
 
 ### 3. Create the CodeBuild Project
 
@@ -211,6 +213,7 @@ Attach a load balancer so players can reach the game.
 - Environment: managed image with Docker support
 - Privileged mode: **enabled**
 - Buildspec: `buildspec.yml`
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 1 21 25 PM" src="https://github.com/user-attachments/assets/67a43606-3418-41b8-ac13-fe21fb882847" />
 
 ### 4. Create the CodePipeline
 
@@ -219,6 +222,7 @@ Attach a load balancer so players can reach the game.
 | Source | GitHub repository, `main` branch |
 | Build | CodeBuild project |
 | Deploy | Amazon ECS, cluster `2048-game-cluster`, service `2048-service` |
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 4 27 35 PM" src="https://github.com/user-attachments/assets/e871dbd3-8f2e-4278-97ab-5bb3bb414d28" />
 
 ### 5. Connect GitHub
 
@@ -256,7 +260,7 @@ The CodePipeline role needs permission to start CodeBuild, read artifacts, and c
 | Deploy stage | ECS service reaches a steady state |
 | Load balancer URL | The 2048 game loads and is playable |
 | CloudWatch logs | Build and container logs are visible |
-
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 12 38 13 PM" src="https://github.com/user-attachments/assets/2608e3ed-9250-4067-8896-f8ca10f1d697" />
 ---
 
 ## 🧩 Troubleshooting
@@ -269,7 +273,7 @@ The CodePipeline role needs permission to start CodeBuild, read artifacts, and c
 - **`docker: command not found`:** Use a CodeBuild image with Docker installed.
 - **Pipeline does not trigger:** Check the GitHub connection and branch filter.
 - **Game loads without styles:** Confirm `COPY .` includes the `style` folder in the image.
-
+<img width="1440" height="900" alt="Screenshot 2026-09-01 at 3 19 44 PM" src="https://github.com/user-attachments/assets/4c98439b-6688-40fb-9104-7f0f94d12c07" />
 ---
 
 ## 💡 What I Learned
