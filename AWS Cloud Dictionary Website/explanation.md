@@ -164,6 +164,7 @@ aws dynamodb batch-write-item --request-items file://Records/records-4.json
 ```
 
 > **Note:** A few terms appear in more than one batch. Since the files use `PutRequest`, repeated terms simply overwrite the earlier item with the same key. The table ends up with roughly 97 unique terms.
+<img width="1440" height="900" alt="Screenshot 2026-08-31 at 1 30 51 PM" src="https://github.com/user-attachments/assets/fdfdad04-36d6-49ce-b293-c17550f18a67" />
 
 ---
 
@@ -242,6 +243,7 @@ def lambda_handler(event, context):
             "message": "Internal server error"
         })
 ```
+<img width="1440" height="900" alt="Screenshot 2026-08-31 at 1 45 13 PM" src="https://github.com/user-attachments/assets/fc4beb9c-4991-4589-9f24-8757e85e1ebd" />
 
 ### ⚙️ Environment Variables
 
@@ -339,6 +341,8 @@ const response = await axios.get(
 | Check CloudWatch logs | Event and extracted term are visible |
 
 ---
+<img width="1440" height="900" alt="Screenshot 2026-08-31 at 2 17 48 PM" src="https://github.com/user-attachments/assets/02a15cfe-9be3-4c4d-a9b4-66e8d985b967" />
+
 
 ## 🧩 Challenges and Fixes
 
