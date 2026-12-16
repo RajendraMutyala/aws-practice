@@ -221,6 +221,7 @@ Keep Block Public Access enabled. All access happens through IAM.
 - Paste the code from `lambda_function.py`
 - Set the processed bucket name
 - Attach an IAM role with S3 read and write permissions
+  <img width="1440" height="900" alt="Screenshot 2026-08-25 at 3 19 39 PM" src="https://github.com/user-attachments/assets/27e68cc9-6bea-4a99-8b9a-eac8801e2507" />
 
 ### 3. Add the S3 Trigger
 
@@ -229,12 +230,14 @@ Configure an **Object created** event for the `raw/` prefix and set Lambda as th
 ### 4. Upload the CSV
 
 Upload `weather_data.csv` to `raw/`. Lambda should create a cleaned copy under `processed/`.
+<img width="1440" height="900" alt="Screenshot 2026-08-25 at 4 40 53 PM" src="https://github.com/user-attachments/assets/91a03c11-ad3b-41ec-8939-2f4d93c96923" />
 
 ### 5. Crawl the Processed Data with Glue
 
 - Create a crawler pointed at the `processed/` prefix.
 - Run the crawler to create a table in the Glue Data Catalog.
 - Confirm the schema and column types look correct.
+  <img width="1440" height="900" alt="Screenshot 2026-08-25 at 3 34 17 PM" src="https://github.com/user-attachments/assets/ecb04410-2ed3-4dda-a4d1-8373cc7691e7" />
 
 ### 6. Query with Athena
 
@@ -247,6 +250,7 @@ Upload `weather_data.csv` to `raw/`. Lambda should create a cleaned copy under `
 - Create a new S3 dataset.
 - Upload `manifest.json` or point QuickSight at the processed file.
 - Build visuals for temperature trends, rainfall, and seasonal patterns.
+<img width="1440" height="900" alt="Screenshot 2026-08-25 at 5 01 41 PM" src="https://github.com/user-attachments/assets/d9c9d77f-a0c5-4e88-ad4e-4408ac4a78f1" />
 
 ---
 
