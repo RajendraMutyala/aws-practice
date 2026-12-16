@@ -203,6 +203,8 @@ The Lambda role needs these permissions:
 ### 1. Create the S3 Bucket
 
 Create a bucket for receipt uploads. Keep **Block Public Access** enabled — Lambda accesses the bucket through IAM, not public URLs.
+<img width="1440" height="900" alt="Screenshot 2026-08-21 at 5 25 59 PM" src="https://github.com/user-attachments/assets/8982b56d-a191-44ea-b214-0e89a9223106" />
+
 
 ### 2. Create the DynamoDB Table
 
@@ -212,10 +214,13 @@ Create a bucket for receipt uploads. Keep **Block Public Access** enabled — La
 | Partition key | `receipt_id` |
 | Key type | String |
 | Capacity mode | On-demand |
+<img width="1440" height="900" alt="Screenshot 2026-08-21 at 5 34 46 PM" src="https://github.com/user-attachments/assets/33526e60-06b0-4eb2-8d99-53d8fc847706" />
+
 
 ### 3. Verify Email Addresses in SES
 
 Verify the sender address. If your account is in the SES sandbox, verify the recipient address too.
+<img width="1440" height="900" alt="Screenshot 2026-08-21 at 5 43 04 PM" src="https://github.com/user-attachments/assets/dcbb19ba-be50-472b-9257-0c89eaff267b" />
 
 ### 4. Create the Lambda Function
 
@@ -236,6 +241,7 @@ Upload a clear receipt image or PDF and confirm:
 - ✅ An item appears in DynamoDB
 - ✅ The email arrives through SES
 - ✅ CloudWatch shows no errors
+<img width="1440" height="900" alt="Screenshot 2026-08-22 at 11 45 03 AM" src="https://github.com/user-attachments/assets/948b6d8f-0df4-4305-8900-f6506b9d5b5a" />
 
 ---
 
