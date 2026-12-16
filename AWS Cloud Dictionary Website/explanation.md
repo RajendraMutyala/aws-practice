@@ -90,7 +90,6 @@ AWS Cloud Dictionary Website/
 ├── package.json
 ├── package-lock.json
 ├── Readme.md
-└── Readme3.md
 ```
 
 ---
