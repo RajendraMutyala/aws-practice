@@ -85,7 +85,6 @@ serverless approval system/
 ├── screenshots/
 │   └── setup and workflow images
 ├── Readme.md
-├── explanation.pages
 └── explanation.md
 ```
 
@@ -324,6 +323,7 @@ Set `STATE_MACHINE_ARN` for `submit_request` and `TABLE_NAME` for `check_status`
 - Attach a role that can write to DynamoDB and invoke `notify_manager`
 
 > Standard workflows are required because Express workflows time out after five minutes, which would break a human approval step.
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/5c0bef6e-4bfa-4d5c-8c07-8fc99b039779" />
 
 ### 4. Create the API Gateway Routes
 
@@ -334,6 +334,7 @@ Set `STATE_MACHINE_ARN` for `submit_request` and `TABLE_NAME` for `check_status`
 | `GET` | `/request/{requestId}` | `check_status` |
 
 Enable CORS and deploy the stage. The functions already return CORS headers, but API Gateway must allow the `OPTIONS` method as well.
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/6518f4f7-7697-416b-a237-b716847dc8cc" />
 
 ### 5. Test the Workflow
 
@@ -344,7 +345,7 @@ Enable CORS and deploy the stage. The functions already return CORS headers, but
 5. Call `POST /approval` with the token and `APPROVED`.
 6. Confirm the execution completes.
 7. Call `GET /request/{requestId}` and check the status.
-
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/51bfabc5-95bf-46a6-9d7c-5a98f7dd8d5c" />
 ---
 
 ## 🧪 Testing Checklist
@@ -360,7 +361,6 @@ Enable CORS and deploy the stage. The functions already return CORS headers, but
 | Send an invalid decision | `400` validation error |
 | Reuse an old token | `400` or `404` token error |
 | Check an unknown request ID | `404` request not found |
-
 ---
 
 ## 🧩 Troubleshooting
@@ -373,7 +373,7 @@ Enable CORS and deploy the stage. The functions already return CORS headers, but
 - **CORS error in the browser:** Enable `OPTIONS` on the API routes and redeploy the stage.
 - **Status is stuck on PENDING:** The approval call never reached `SendTaskSuccess`, or the token expired.
 - **JSON serialization error:** The status function already converts `Decimal` values to floats.
-
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/043e2f35-d126-4e0e-b839-4978a84f008a" />
 ---
 
 ## 🔒 Security Notes
